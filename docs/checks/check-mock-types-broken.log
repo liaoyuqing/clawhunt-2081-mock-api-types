@@ -1,0 +1,10 @@
+# check-mock-types 故意改错字段类型后的输出
+# 时间：2026-12-02T03:02:49.379Z
+# 命令：npm run check:mock-types
+# 改动：mock/resource.ts 中 resource_count: 12 -> "12"
+# 退出码：2
+
+[check-mock-types] 检查配置：tsconfig.check.json
+[check-mock-types] 入口：scripts/check-mock-types.ts（import 全部 mock 与 types）
+mock/resource.ts(19,7): error TS2322: Type 'string' is not assignable to type 'number'.
+[check-mock-types] 结果：失败，退出码 2（上面是 tsc 的类型错误）

@@ -1,0 +1,44 @@
+# 单元测试输出
+# 命令：npm test（vitest run --reporter=verbose）
+# 退出码：0
+
+
+ RUN  v5.1.2 E:/AI接单/Clawhunt/delivery/work/2081/repo
+
+ ✓ tests/request.test.ts > request 层 USE_MOCK 开关语义 > 开关开启且适配器换成抛错桩：首页可渲染出 mock 数据，桩调用 0 次 5ms
+ ✓ tests/request.test.ts > request 层 USE_MOCK 开关语义 > 开关开启且适配器换成抛错桩：资源列表可渲染出 mock 数据，桩调用 0 次 1ms
+ ✓ tests/request.test.ts > request 层 USE_MOCK 开关语义 > 开关关闭时走真实适配器且 mock 分发 0 次 2ms
+ ✓ tests/request.test.ts > request 层 USE_MOCK 开关语义 > mock 未登记的路由返回明确错误而不是空数据 1ms
+ ✓ tests/request.test.ts > request 层 USE_MOCK 开关语义 > 异常分支可触发：资源列表 forbidden 返回 403 且带错误体 0ms
+ ✓ tests/request.test.ts > request 层 USE_MOCK 开关语义 > 异常分支可触发：登录 invalid 返回 422 0ms
+ ✓ tests/request.test.ts > request 层 USE_MOCK 开关语义 > 路径模板变量在分发层生效：/api/mini/resources/abc 命中详情并带出 id 0ms
+ ✓ tests/request.test.ts > request 层 USE_MOCK 开关语义 > 同方法下先精确匹配后模板匹配：/api/mini/resources 走列表而不是详情模板 1ms
+ ✓ tests/request.test.ts > mock 表结构与约定 > 三条已定义接口的路径都在表内 0ms
+ ✓ tests/request.test.ts > mock 表结构与约定 > 每个接口至少 1 份正常数据 + 2 份异常分支 1ms
+ ✓ tests/request.test.ts > mock 表结构与约定 > 所有 mock 数据键名为 snake_case（含大写字母的键名计数为 0） 1ms
+ ✓ tests/request.test.ts > mock 表结构与约定 > 企业名只来自虚构白名单 1ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 命中：/api/mini/resources/abc 用 /api/mini/resources/{id} 取出参数 5ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 命中：/api/mini/resources/12345 用 /api/mini/resources/{id} 取出参数 0ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 命中：/api/mini/resources/res-0001 用 /api/mini/resources/{id} 取出参数 0ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > AC3：/api/mini/resources/abc 命中 {id} 模板，且 id 精确等于 abc 1ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 不命中：/api/mini/resources（缺少参数段） 0ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 不命中：/api/mini/resources/（参数段为空） 0ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 不命中：/api/mini/resources/a/b（参数不吃斜杠） 0ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 不命中：/api/mini/resources/abc/extra（多一段） 0ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 不命中：/api/mini/home（静态段不同） 1ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 带查询串命中，且参数值不被查询串污染 1ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > stripQuery 同时剥离 query 与片段 1ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 模板内的正则元字符被转义，不当作通配 1ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 同一模板两次编译得到的正则源码一致（缓存不改变语义） 0ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 参数只解码一次：%2520 解出 %20，而不是空格 0ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 多参数模板按顺序取出多个值 0ms
+ ✓ tests/matchPath.test.ts > matchPath 路径模板匹配 > 非法百分号转义时保留原值不崩溃 0ms
+ ✓ tests/render.test.ts > 演示页在无后端条件下渲染 mock 数据（AC1 的机读证据） > 首页：挂上网络守卫后仍渲染出数据节点，且网络请求计数为 0 31ms
+ ✓ tests/render.test.ts > 演示页在无后端条件下渲染 mock 数据（AC1 的机读证据） > 资源列表：挂上网络守卫后仍渲染 3 条以上资源，且网络请求计数为 0 4ms
+ ✓ tests/render.test.ts > 演示页在无后端条件下渲染 mock 数据（AC1 的机读证据） > 两个演示页在同一容器互不污染：先渲染首页再渲染列表，列表节点类型正确 5ms
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  11:02:55
+   Duration  2.40s (environment 82%, import 6%, transform 5%, tests 4%, worker 2%)
+

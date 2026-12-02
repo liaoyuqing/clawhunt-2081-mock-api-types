@@ -1,0 +1,25 @@
+{
+  "name": "clawhunt-2081-mock-api-types",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "会员空间平台小程序 v1 接口契约层：类型定义、mock 数据与本地 mock 开关",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:demo": "node scripts/build-demo.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "check:mock-types": "node scripts/check-mock-types.mjs",
+    "check:mock-contact": "node scripts/check-mock-contact.mjs",
+    "test": "vitest run",
+    "demo:screens": "node scripts/capture-screens.mjs",
+    "evidence": "node scripts/make-evidence.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "jsdom": "31.0.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

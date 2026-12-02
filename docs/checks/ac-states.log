@@ -1,0 +1,20 @@
+# 交付验收机读台账（固定字段：AC编号|状态项|期望值|实测值|证据文件）
+# 生成时间：2026-12-02T03:03:00.087Z
+# 生成命令：npm run evidence
+
+AC1|USE_MOCK=true 时首页渲染 mock 数据|数据节点 > 0|数据节点 11|docs/checks/ac1-render.log
+AC1|USE_MOCK=true 时资源列表渲染 mock 数据|数据节点 > 0|数据节点 5|docs/checks/ac1-render.log
+AC1|无后端环境下的网络请求次数|0|0|docs/checks/ac1-render.log
+AC1|首页截图|存在且可见 mock 数据|docs/screens/home-mock.png|docs/screens/home-mock.png
+AC1|资源列表截图|存在且可见 mock 数据|docs/screens/resources-mock.png|docs/screens/resources-mock.png
+AC1|请求层拦截：适配器换成抛错桩|桩调用 0 次且页面有数据|0 次，页面有数据|tests/render.test.ts
+AC2|check-mock-types 正常执行|退出码 0|退出码 0|docs/checks/check-mock-types-normal.log
+AC2|故意把 resource_count 改成字符串|退出码非 0 且报 TS2322|退出码 2（含 TS2322）|docs/checks/check-mock-types-broken.log
+AC2|改回后再次执行|退出码 0|退出码 0|docs/checks/check-mock-types-restored.log
+AC3|路径模板匹配单元测试|存在且通过|通过（AC3：/api/mini/resources/abc 命中 {id} 模板，且 id 精确等于 abc 1ms）|docs/checks/ac3-tests.log
+AC3|/api/mini/resources/abc 命中 {id} 模板|params.id === "abc"|命中，id=abc|tests/matchPath.test.ts
+AC3|单元测试总数|全部通过|3 个文件 / 31 个用例通过，退出码 0|docs/checks/ac3-tests.log
+AC4|mock 文件手机号正则命中数|0|0|docs/checks/ac4-grep.log
+AC4|mock 文件邮箱正则命中数|0|0|docs/checks/ac4-grep.log
+AC4|闸门脚本 check-mock-contact|退出码 0|退出码 0|docs/checks/ac4-contact-check.log
+AC4|反向对照：副本注入联系方式形态值|手机号/邮箱正则命中且闸门退出码 1|手机号 rc=0，邮箱 rc=0，闸门 rc=1|docs/checks/ac4-grep.log

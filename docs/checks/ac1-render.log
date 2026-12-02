@@ -1,0 +1,23 @@
+# AC1 机读证据：无后端条件下渲染 mock 数据
+# 生成时间：2026-12-02T03:02:31.222Z
+# 采集方式：无头浏览器打开 docs/demo/*.html（本地文件，无服务、无网络），--dump-dom 取渲染后 DOM
+
+[首页]
+  页面文件：docs/demo/home.html
+  数据来源：mock（期望 mock）
+  HTTP 状态：200（期望 200）
+  数据节点数：11（期望 > 0）
+  网络请求次数：0（期望 0）
+  截图：docs/screens/home-mock.png（49392 字节，存在=true）
+  DOM 快照：docs/checks/dom-home.html
+  判定：通过
+
+[资源列表]
+  页面文件：docs/demo/resources.html
+  数据来源：mock（期望 mock）
+  HTTP 状态：200（期望 200）
+  数据节点数：5（期望 > 0）
+  网络请求次数：0（期望 0）
+  截图：docs/screens/resources-mock.png（49827 字节，存在=true）
+  DOM 快照：docs/checks/dom-resources.html
+  判定：通过
