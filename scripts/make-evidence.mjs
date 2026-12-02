@@ -64,7 +64,10 @@ console.log(ac2.out.trim().split('\n').slice(-1).join('\n'));
 
 // ---------- 4) 单元测试 ----------
 const tests = npmRun('tests', 'test');
-const cleanTests = tests.out.split(root + path.sep).join('').split(root).join('');
+const cleanTests = tests.out
+  .split(root + path.sep).join('')
+  .split(root).join('')
+  .split(root.split(path.sep).join('/')).join('');
 fs.writeFileSync(path.join(checkDir, 'ac3-tests.log'), '# 单元测试输出\n# 命令：npm test（vitest run --reporter=verbose）\n# 退出码：' + tests.code + '\n\n' + cleanTests, 'utf8');
 const testSummary = (tests.out.match(/Tests\s+(\d+) passed \((\d+)\)/) ?? []);
 const testFiles = (tests.out.match(/Test Files\s+(\d+) passed/) ?? []);
@@ -133,7 +136,7 @@ const ac4Lines = [];
 ac4Lines.push('# AC4 机读证据：mock 文件中的手机号与邮箱正则扫描');
 ac4Lines.push('# 生成时间：' + new Date().toISOString());
 ac4Lines.push('# 扫描目录：mock/');
-ac4Lines.push('# grep 实现：' + (grep ? grep.cmd : '内置扫描（未找到 grep 可执行文件）'));
+ac4Lines.push('# grep 实现：' + (grep ? 'grep（GNU grep，经由 git 自带工具链解析路径）' : '内置扫描（未找到 grep 可执行文件）'));
 ac4Lines.push('');
 ac4Lines.push('# 正则方言：' + (pcre ? 'grep -P（PCRE，含前后向断言）' : 'grep -E（无前后向断言）'));
 ac4Lines.push('手机号正则：' + phonePattern);

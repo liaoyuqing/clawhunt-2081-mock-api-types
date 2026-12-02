@@ -1,5 +1,5 @@
 # check-mock-types 故意改错字段类型后的输出
-# 时间：2026-12-02T03:02:49.379Z
+# 时间：2026-12-02T04:04:30.127Z
 # 命令：npm run check:mock-types
 # 改动：mock/resource.ts 中 resource_count: 12 -> "12"
 # 退出码：2
